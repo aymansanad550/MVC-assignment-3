@@ -1,3 +1,7 @@
+using GymManagementSystemG02.Contexts;
+using GymManagementSystemG02.Repositories;
+using Microsoft.EntityFrameworkCore;
+
 namespace GymManagementSystemG02
 {
     public class Program
@@ -6,6 +10,13 @@ namespace GymManagementSystemG02
         {
             var builder = WebApplication.CreateBuilder(args);
             builder.Services.AddControllersWithViews();
+
+            builder.Services.AddDbContext<GymDbContext>(options =>
+            {
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+            });
+
+            builder.Services.AddScoped<IPlanRepository, PlanRepository>();
 
             var app = builder.Build();
 
