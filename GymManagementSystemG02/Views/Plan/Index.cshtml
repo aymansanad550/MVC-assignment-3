@@ -39,7 +39,7 @@
                     <div class="plan-meta"><i class="bi bi-calendar-range"></i> @plan.DurationDays days</div>
                     <p class="plan-desc">@plan.Description</p>
                     <div class="card-foot">
-                        <a class="btn-r btn-outline-r btn-sm-r" href="#"><i class="bi bi-pencil"></i> Edit</a>
+                        <a class="btn-r btn-outline-r btn-sm-r" asp-action="Edit" asp-route-id="@plan.Id"><i class="bi bi-pencil"></i> Edit</a>
                     </div>
                 </div>
             }
