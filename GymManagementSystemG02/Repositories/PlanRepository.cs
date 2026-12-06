@@ -1,5 +1,6 @@
 using GymManagementSystemG02.Contexts;
 using GymManagementSystemG02.Entities;
+using Microsoft.EntityFrameworkCore;
 
 namespace GymManagementSystemG02.Repositories
 {
@@ -12,21 +13,22 @@ namespace GymManagementSystemG02.Repositories
             _dbContext = dbContext;
         }
 
-        public IEnumerable<Plan> GetAll()
+        // AsNoTracking: the index only reads, so EF does not need to track these rows
+        public async Task<IEnumerable<Plan>> GetAllPlansAsync(CancellationToken ct = default)
         {
-            return _dbContext.Plans.ToList();
+            return await _dbContext.Plans.AsNoTracking().ToListAsync(ct);
         }
 
-        public Plan? GetById(int id)
+        public async Task<Plan?> GetByIdAsync(int id, CancellationToken ct = default)
         {
-            return _dbContext.Plans.Find(id);
+            return await _dbContext.Plans.FindAsync(new object[] { id }, ct);
         }
 
-        public int Update(Plan plan)
+        public async Task<int> UpdateAsync(Plan plan, CancellationToken ct = default)
         {
             plan.UpdatedAt = DateTime.Now;
             _dbContext.Plans.Update(plan);
-            return _dbContext.SaveChanges();
+            return await _dbContext.SaveChangesAsync(ct);
         }
     }
 }

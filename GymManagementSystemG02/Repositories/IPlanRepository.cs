@@ -4,8 +4,8 @@ namespace GymManagementSystemG02.Repositories
 {
     public interface IPlanRepository
     {
-        IEnumerable<Plan> GetAll();
-        Plan? GetById(int id);
-        int Update(Plan plan);
+        Task<IEnumerable<Plan>> GetAllPlansAsync(CancellationToken ct = default);
+        Task<Plan?> GetByIdAsync(int id, CancellationToken ct = default);
+        Task<int> UpdateAsync(Plan plan, CancellationToken ct = default);
     }
 }

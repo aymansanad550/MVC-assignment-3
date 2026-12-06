@@ -14,16 +14,16 @@ namespace GymManagementSystemG02.Controllers
         }
 
         // List All Plans
-        public IActionResult Index()
+        public async Task<IActionResult> Index(CancellationToken ct)
         {
-            var plans = _planRepository.GetAll();
+            var plans = await _planRepository.GetAllPlansAsync(ct);
 
             return View(plans); // Passing Plans To The Index View
         }
 
         // Open The Edit Form Filled With The Plan Data
         [HttpGet]
-        public IActionResult Edit(int id)
+        public async Task<IActionResult> Edit(int id, CancellationToken ct)
         {
             if (id <= 0)
             {
@@ -31,7 +31,7 @@ namespace GymManagementSystemG02.Controllers
                 return RedirectToAction(nameof(Index));
             }
 
-            var plan = _planRepository.GetById(id);
+            var plan = await _planRepository.GetByIdAsync(id, ct);
 
             if (plan is null)
             {
@@ -56,7 +56,7 @@ namespace GymManagementSystemG02.Controllers
         // Save The Changes, Then Redirect (Post / Redirect / Get)
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Edit([FromRoute] int id, UpdatePlanViewModel model)
+        public async Task<IActionResult> Edit([FromRoute] int id, UpdatePlanViewModel model, CancellationToken ct)
         {
             if (!ModelState.IsValid)
             {
@@ -65,7 +65,7 @@ namespace GymManagementSystemG02.Controllers
                 return View(model);
             }
 
-            var plan = _planRepository.GetById(id);
+            var plan = await _planRepository.GetByIdAsync(id, ct);
 
             if (plan is null)
             {
@@ -78,7 +78,7 @@ namespace GymManagementSystemG02.Controllers
             plan.DurationDays = model.DurationDays;
             plan.Price = model.Price;
 
-            var result = _planRepository.Update(plan);
+            var result = await _planRepository.UpdateAsync(plan, ct);
 
             if (result > 0)
                 TempData["SuccessMessage"] = "Plan updated successfully";
